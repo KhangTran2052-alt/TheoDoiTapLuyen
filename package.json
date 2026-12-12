@@ -1,0 +1,28 @@
+{
+  "name": "theodoitapluyen",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KhangTran2052-alt/TheoDoiTapLuyen.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/KhangTran2052-alt/TheoDoiTapLuyen/issues"
+  },
+  "homepage": "https://github.com/KhangTran2052-alt/TheoDoiTapLuyen#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "mssql": "^12.8.4"
+  }
+}
