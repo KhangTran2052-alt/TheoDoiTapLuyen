@@ -87,7 +87,11 @@ export function validateBuoiTap(data) {
       return "So rep phai la so nguyen lon hon khong";
     }
 
-    if (typeof bai.mucTaKg !== "number" || bai.mucTaKg <= 0 || Number.isNaN(bai.mucTaKg)) {
+    if (
+      typeof bai.mucTaKg !== "number" ||
+      bai.mucTaKg <= 0 ||
+      Number.isNaN(bai.mucTaKg)
+    ) {
       return "muc ta la so va lon hon 0";
     }
   }

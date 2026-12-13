@@ -1,6 +1,6 @@
 //@ts-check
 import sql from 'mssql';
-import { ketNoiDB } from './db';
+import { ketNoiDB } from './db.js';
 
 /**
  * @typedef {import('./validateWorkout.js').BuoiTapInput} BuoiTapInPut
@@ -39,7 +39,7 @@ export async function themBuoiTap(data) {
         .input('mucTaKg', sql.Float, bai.mucTaKg)
         .query(`
             INSERT INTO BaiTap(MaBuoi, TenBaiTap, SoSet, SoRep, MucTaKg)
-            VALUES (@maBuoi, @tenBaiHat, @soSet, @soRep, @mucTaKg)
+            VALUES (@maBuoi, @tenBaiTap, @soSet, @soRep, @mucTaKg)
         `);
     }
 
