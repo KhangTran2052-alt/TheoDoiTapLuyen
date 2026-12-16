@@ -2,18 +2,28 @@
 import "dotenv/config";
 import http from "node:http";
 import { validateBuoiTap } from "./validateWorkout.js";
-import { themBuoiTap } from "./workoutRepository.js";
+import { themBuoiTap, layDanhSachBuoiTap } from "./workoutRepository.js";
 
 const PORT = Number(process.env.PORT) || 3000;
 
 const server = http.createServer(async (req, res) => {
-  if (req.method !== "POST" || req.url !== "/workouts") {
-    res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ message: "Khong tim thay duong dan nay" }));
-    return;
-  }
-
   try {
+    if (req.method === "GET" && req.url === "/workouts") {
+      const danhsach = await layDanhSachBuoiTap();
+      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(
+        JSON.stringify({
+          danhSachBuoiTap: danhsach,
+        }),
+      );
+      return;
+    }
+
+    if (req.method !== "POST" || req.url !== "/workouts") {
+      res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+      res.end(JSON.stringify({ message: "Khong tim thay duong dan nay" }));
+      return;
+    }
     let rawBody = "";
     for await (const chunk of req) {
       rawBody = rawBody + chunk;
